@@ -1,23 +1,17 @@
----
-title: "Runtime Selection"
-tags: [local-ai, agent-documentation]
----
-# Runtime Selection
+# Runtime selection
 
-## Trigger
-زمان انتخاب runtime بر اساس GPU، سهولت کار، حافظه ذخیره‌سازی و هدف latency/throughput.
+## Inputs and decision procedure
 
-## Decision flow
-1. نوع GPU و نسخه runtime را از محیط احراز کن؛ ادعای سازگاری مقاله جایگزین بررسی نسخه نصب‌شده نیست.
-2. RTX 50 با فضای 34GB برای مدل اختصاصی: Basalt را گزینه آزمایش معرفی کن؛ نیازمند engine و Desktop جداگانه است.
-3. بدون RTX 50: Unsloth یا Strata را بررسی کن؛ Strata برای نسخه تبدیل‌شده حدود 20GB فضای اضافه می‌خواهد.
-4. اگر LM Studio نصب است: ابتدا تنظیمات شش‌گانه را در [[LM-Studio-Optimization]] بررسی کن.
-5. اگر Ollama نصب است: baseline را بگیر و پیش از مهاجرت تنظیمات را بررسی کن.
-6. برای کنترل کامل CLI: [[llama-cpp-Server]].
-7. AMD: Basalt رسمی در مقاله پشتیبانی نشده؛ سایر گزینه‌ها طبق ادعای مقاله AMD را پشتیبانی می‌کنند، اما سازگاری کارت مشخص باید بررسی شود.
+Collect actual hardware, available memory, OS/driver, model architecture/license/format, desired context and concurrency, workload (chat, code, RAG, batch, vision, tools), latency/quality objectives and installation constraints. Use [backends](../reference/Hardware-Backends.md) and [equations](../reference/Hardware-Calculations.md).
 
-## Expected output
-فهرست گزینه‌های سازگار، هزینه فضای دیسک، نیاز به تنظیم دستی، قیود سخت‌افزاری و وضعیت «تأییدشده روی سیستم کاربر / صرفاً گزارش منبع».
+1. Filter by exact platform/backend/model compatibility and required API/tools/features. Do not infer support from a vendor name.
+2. Estimate capacity per pool, including auxiliary models and disk. Reject infeasible configurations or reduce context, quantization, concurrency or model size; check quality trade-offs.
+3. Select a minimal candidate set: LM Studio for UI and supported CLI; Ollama for existing integrations and local API; llama.cpp for granular GGUF controls; Unsloth Studio for supported engines and model workflows; Strata for supported memory-tiered/drafting profiles; Basalt for supported Blackwell platforms and model packs. For high-concurrency serving consider supported vLLM or TensorRT-LLM; for Apple Silicon consider MLX-LM; CPU/NPU specialists only with verified compatibility.
+4. Prefer tuning an already working runtime before migration. Use [environment and tuning](Environment-and-Tuning.md) to compare on identical workloads.
+5. Report candidates, source revision, memory/disk cost, API/tool support, setup complexity, evidence and uncertainty. Reject unsupported or unsafe candidates.
 
-## Failure
-اگر VRAM یا OS نامعلوم است، رتبه‌بندی سرعت شخصی ارائه نکن. این داده‌ها تضمین سرعت در سیستم دیگر نیستند.
+## Historical decisions, not default rules
+
+The article recommended Basalt on RTX 50 with a 34 GB pack, Unsloth or Strata for alternatives, LM Studio six-setting optimization, Ollama for existing connectors, llama.cpp for CLI. It reported ~20 GB extra Strata storage; AMD support claims were not tested. Current Basalt upstream also lists integrated Blackwell platforms; see [sources](../reference/Upstream-Sources.md). Verify every model and platform anew. A smaller fully resident model may outperform a larger offloaded model; evaluate the actual task quality.
+
+Exit: ranked compatible test candidates (not guaranteed speed ranking), assumptions and a benchmark plan. If hardware is unknown, give conditional branches, not personalized claims. [Index](../INDEX.md).

@@ -1,37 +1,28 @@
----
-title: "Benchmark Results"
-tags: [local-ai, agent-documentation]
----
-# Benchmark Results
+# Historical benchmark results
 
-## آزمایش اول — tokens/s
-| Runtime | Default | Tuned | نکته |
+All values are article-reported, not reproduced here. See [methodology](Benchmark-Methodology.md).
+
+## Test A: generation tok/s
+| Runtime | Before | After | Caveat |
 |---|---:|---:|---|
-| LM Studio | 19 | 92 | یک load کند نزدیک 40؛ با لحاظ آن میانگین 71 |
-| llama.cpp | — | 127 | فرمان کامل |
-| Unsloth | 61 | 161 | context متفاوت؛ Auto → MTP |
+| LM Studio | 19 | 92 | slow load ~40; including it ~71 |
+| llama.cpp | not tested | 127 | full command |
+| Unsloth | 61 | 161 | different context sizes |
 | Strata | 116 | 179 | DFlash2 + Full performance |
-| Basalt | 226 | 226 | بدون تغییر سرعت؛ context به 64K کاهش یافت |
+| Basalt | 226 | 226 | context lowered to 64K |
 
-## آزمایش دوم — tokens/s
-| Runtime | Initial | Best | TTFT سند طولانی، ثانیه |
+## Test B: generation tok/s and long-document TTFT
+| Runtime | Initial | Best | TTFT seconds initial → tuned |
 |---|---:|---:|---|
-| Ollama | 43 | 75 | 14.7 سپس 10.5 |
-| LM Studio | 20 | 101 | 36.5 سپس 10.0 |
-| llama.cpp | 102 | 142 | 6.1 سپس 9.5 |
-| Unsloth | 170 | تنظیم نشده | 5.9 |
-| Strata | 131 | 238 | 3.6 در هر دو |
-| Basalt | 268 | 298 | 1.9 در هر دو |
+| Ollama | 43 | 75 | 14.7 → 10.5 |
+| LM Studio | 20 | 101 | 36.5 → 10.0 |
+| llama.cpp | 102 (one setting) | 142 | 6.1 → 9.5 |
+| Unsloth | 170 | not tuned | 5.9 |
+| Strata | 131 | 238 | 3.6 → 3.6 |
+| Basalt | 268 | 298 | 1.9 → 1.9 |
 
-## مشاهدات تکمیلی
-- LM Studio سند 18,888 توکنی: 40.7 → 10.1 ثانیه TTFT؛ هر مقدار فقط یک اجرا.
-- llama.cpp در یک اجرای فرمان مقاله در آزمایش دوم به 148 رسید؛ مقدار جدول best برابر 142 است.
-- Ollama در آزمون بعدی نویسنده حدود 90 tokens/s گزارش شده؛ این نتیجه جزو دو جدول اصلی نیست.
-- Ollama در آزمون story خروجی نهایی تولید کرد، در حالی که چند برنامه دیگر هنوز thinking داشتند.
-- Basalt برای دستیابی به 298، محدودسازی پیش‌فرض thinking را غیرفعال کرد.
-
-## داده خام آزمایش اول
-| Setup | Runs (tokens/s) | Mean reported |
+## Raw Test A runs
+| Setup | Runs | Reported mean |
 |---|---|---:|
 | LM Studio default | 18.6, 18.7, 19.2 | 19 |
 | LM Studio tuned | 91.7, 90.2, 94.4 | 92 |
@@ -43,4 +34,6 @@ tags: [local-ai, agent-documentation]
 | Strata tuned | 187.6, 172.6, 177.0 | 179 |
 | Basalt | 233, 202, 242 | 226 |
 
-Ollama 8-job default: 42.4, 42.9 (43)؛ tuned: 75.2, 74.8, 75.0 (75). به [[Benchmark-Methodology]] مراجعه کنید.
+Test B Ollama initial 42.4, 42.9; tuned 75.2, 74.8, 75.0. LM Studio 18,888-token prompt TTFT 40.7→10.1 s, one run each. Single llama.cpp run of article command in B reached 148 vs reported best aggregate 142. Subsequent author test ~90 for Ollama and LM Studio, separate workload. Smaller fully fitting model reportedly similar speed between those two. One slow LM Studio load (one of 13) excluded from 92; with the two runs included average ~71. Basalt slowest A run exceeded Strata fastest A run, but file differences remain. Do not rank across tables or generalize to other hardware.
+
+[Original article](Original-Research-Article.md) · [Index](../INDEX.md).

@@ -1,27 +1,31 @@
----
-title: "Documentation Index"
-tags: [local-ai, agent-documentation]
----
-# Documentation Index
+# Documentation index
 
-## Start
-- [[README|دامنه و ورودی]]
-- [[AGENTS|راهنمای عامل]]
+## Planning
+- [Runtime concepts](concepts/Runtime-Concepts.md)
+- [Hardware compatibility](reference/Hardware-Backends.md)
+- [Hardware calculations](reference/Hardware-Calculations.md)
+- [Runtime selection](workflows/Runtime-Selection.md)
+- [Environment and tuning](workflows/Environment-and-Tuning.md)
 
-## Decision and evidence
-- [[Runtime-Selection|انتخاب برنامه برحسب سخت‌افزار و ترجیح کاربر]]
-- [[Benchmark-Methodology|طراحی دو آزمایش و محدودیت مقایسه]]
-- [[Benchmark-Results|جدول نتایج و داده خام]]
-- [[Evaluation-Suite|آزمون ده‌گانه کیفیت و هشت وظیفه]]
+## Runtime configuration
+- [LM Studio](workflows/LM-Studio-Optimization.md)
+- [llama.cpp](workflows/llama-cpp-Server.md)
+- [Ollama, Unsloth, Strata and Basalt](workflows/Other-Runtimes.md)
+- [Upstream sources: settings, logs and debugging](reference/Upstream-Sources.md)
+- [Troubleshooting](troubleshooting/Troubleshooting.md)
 
-## Execution
-- [[LM-Studio-Optimization|تنظیم شش پارامتر LM Studio]]
-- [[llama-cpp-Server|اجرای سرور llama.cpp]]
-- [[Other-Runtimes|Ollama / Unsloth / Strata / Basalt]]
-- [[Troubleshooting|خطاها و بازیابی]]
+## Integration
+- [Agent integrations](workflows/Agent-Integrations.md)
+- [Security and privacy](workflows/Security-and-Privacy.md)
+- [Skills](../skills/README.md)
+- [RAG](../rag/README.md)
+- [Calculator](../tools/README.md)
 
-## Reference
-- [[Runtime-Concepts|تعاریف و محدودیت‌ها]]
-- [[Original-Research-Article|متن کامل مقاله، فرمان‌ها، تصاویر و لینک‌های اصلی]]
-- [[Source-Assessment|ارزیابی شواهد و ابهامات]]
-- [[WORK-REPORT|گزارش اعتبارسنجی]]
+## Evidence
+- [Methodology](reference/Benchmark-Methodology.md)
+- [Results](reference/Benchmark-Results.md)
+- [Evaluation](reference/Evaluation-Suite.md)
+- [Source assessment](reference/Source-Assessment.md)
+- [Original research article (archive)](reference/Original-Research-Article.md)
+
+[Overview](../README.md) · [Agent contract](../AGENTS.md) · [Work report](../WORK-REPORT.md).

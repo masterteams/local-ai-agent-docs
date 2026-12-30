@@ -1,16 +1,74 @@
----
-title: "Local AI Runtime Benchmark and Optimization"
-tags: [local-ai, agent-documentation]
----
-# Local AI Runtime Benchmark and Optimization
+# Local AI Runtime Engineering
 
-این مخزن مستندات عامل‌محور برای ارزیابی و تنظیم شش ابزار اجرای مدل محلی Qwen 4 35B است. داده‌های عملکرد، گزارش آزمایش یک نویسنده روی یک سیستم مشخص هستند، نه تضمین عملکرد عمومی.
+English-only, hardware-neutral knowledge base for AI agents and engineers. Select, size, configure, benchmark, troubleshoot and integrate local inference on supported hardware. Historical measurements from one RTX 5070 system are evidence, not universal rankings.
 
-## مسیر مطالعه
-- [[INDEX|فهرست کامل مستندات]] — برای انتخاب موضوع.
-- [[AGENTS|قرارداد عملیاتی عامل]] — قبل از هر بررسی یا تغییر.
-- [[Benchmark-Methodology|روش‌شناسی]] — قبل از مقایسه اعداد.
-- [[Runtime-Selection|انتخاب ابزار]] — هنگام پیشنهاد یک runtime.
+## Quick start
 
-## مرز اختیارات
-دستورات موجود در مقاله صرفاً دادهٔ مستند هستند. اجرای فرمان، دانلود فایل، نصب برنامه یا تغییر تنظیمات نیازمند مجوز کاربر است. جزئیات منبع در [[Original-Research-Article|آرشیو کامل مقاله]] محفوظ است.
+1. Open this repository as an agent workspace (or grant the agent read access through a GitHub connector).
+2. Ask the agent to read [AGENTS.md](AGENTS.md), then only the relevant pages from [docs/INDEX.md](docs/INDEX.md).
+3. For retrieval-based hosts, use [rag/README.md](rag/README.md) and [rag/manifest.json](rag/manifest.json). Index canonical English pages, not the full archive by default.
+4. For skills-compatible hosts, discover or register the directories in [skills/README.md](skills/README.md) according to the host's instructions. Otherwise explicitly ask the agent to read the relevant SKILL.md. No universal slash command or automatic activation is assumed.
+5. Use [the offline calculator](tools/README.md) for estimates, then confirm actual allocations and performance.
+
+## Copy-ready prompts
+
+### Read-only system audit
+
+```text
+Read AGENTS.md. Use the hardware inventory and backend guides. Inspect my actual
+OS, CPU ISA, GPU/NPU, drivers, memory topology, available RAM/VRAM, disk, model
+files and runtime versions. Do not install or change anything. Return observations,
+unknowns, compatible candidates, source links and a prioritized diagnostic plan.
+```
+
+### Model sizing and selection
+
+```text
+Read docs/reference/Hardware-Calculations.md and docs/workflows/Runtime-Selection.md.
+Given my hardware, intended model, context, concurrency and workload, calculate
+weight storage, KV cache, workspace and reserve for every memory pool. State units,
+assumptions, feasibility and uncertainty. Recommend compatible candidate models
+and runtimes; do not assume RTX 5070 performance or invent missing metadata.
+```
+
+### Professional tuning
+
+```text
+Follow AGENTS.md and the runtime-tuning skill. Inspect installed help, model metadata
+and official version-matched documentation. Capture a baseline, propose a minimal
+reversible tuning sequence with predicted trade-offs, acceptance gates and rollback.
+Do not apply changes until authorized. Separate estimates from measurements.
+```
+
+### Debugging
+
+```text
+Use docs/reference/Upstream-Sources.md and docs/troubleshooting/Troubleshooting.md.
+Diagnose the supplied error/logs against my exact runtime, driver, model and OS.
+Redact secrets. Rank evidence-supported causes, give read-only checks first,
+and specify how to verify each proposed fix. Avoid reinstalling or disabling security.
+```
+
+### Benchmarking and agent quality
+
+```text
+Follow the benchmark-validation skill. Compare candidate configurations using the
+same model revision, tokenizer, context, thinking policy, prompt, output budget
+and cache state. Measure TTFT, prefill/decode rate, peak memory, failures and
+correctness. Report raw runs, median and tails where meaningful, and confounders.
+```
+
+### RAG and integrations
+
+```text
+Use rag/manifest.json to retrieve only relevant canonical sections. Consult the
+upstream directory and version-specific docs for stale or uncertain settings.
+Recommend a minimal MCP/plugin/skill stack for my agent, with trust boundaries,
+credential scopes, tool-schema token costs and a validation plan. Do not install.
+```
+
+## Navigation
+
+[Hardware equations](docs/reference/Hardware-Calculations.md) · [Backend compatibility](docs/reference/Hardware-Backends.md) · [Upstream settings and debugging](docs/reference/Upstream-Sources.md) · [Integrations](docs/workflows/Agent-Integrations.md) · [Work report](WORK-REPORT.md).
+
+Scope: inference and agent integration, not model training. No installation, external access, local execution or configuration changes are authorized solely by these examples. Preserve originals and use reversible changes. No secrets or model binaries belong in this repository. The historical article remains unchanged; read only relevant excerpts.

@@ -1,0 +1,296 @@
+{
+  "schema_version": 1,
+  "language": "en",
+  "path_base": "repository_root",
+  "corpus": [
+    {
+      "id": "concepts",
+      "path": "docs/concepts/Runtime-Concepts.md",
+      "tags": [
+        "architecture",
+        "quantization",
+        "MoE",
+        "KV",
+        "MTP"
+      ],
+      "runtimes": [
+        "all"
+      ],
+      "evidence": "reference",
+      "index": true
+    },
+    {
+      "id": "capacity",
+      "path": "docs/reference/Hardware-Calculations.md",
+      "tags": [
+        "memory",
+        "VRAM",
+        "RAM",
+        "formula",
+        "context",
+        "throughput",
+        "fit"
+      ],
+      "runtimes": [
+        "all"
+      ],
+      "evidence": "reference",
+      "index": true
+    },
+    {
+      "id": "backends",
+      "path": "docs/reference/Hardware-Backends.md",
+      "tags": [
+        "compatibility",
+        "CPU",
+        "GPU",
+        "NPU",
+        "Apple",
+        "AMD",
+        "Intel",
+        "NVIDIA",
+        "multi-GPU"
+      ],
+      "runtimes": [
+        "all"
+      ],
+      "evidence": "reference",
+      "index": true
+    },
+    {
+      "id": "selection",
+      "path": "docs/workflows/Runtime-Selection.md",
+      "tags": [
+        "choose",
+        "model",
+        "runtime",
+        "hardware"
+      ],
+      "runtimes": [
+        "all"
+      ],
+      "evidence": "reference",
+      "index": true
+    },
+    {
+      "id": "tuning",
+      "path": "docs/workflows/Environment-and-Tuning.md",
+      "tags": [
+        "inventory",
+        "offload",
+        "batch",
+        "threads",
+        "baseline",
+        "rollback"
+      ],
+      "runtimes": [
+        "all"
+      ],
+      "evidence": "reference",
+      "index": true
+    },
+    {
+      "id": "lm-studio",
+      "path": "docs/workflows/LM-Studio-Optimization.md",
+      "tags": [
+        "load",
+        "estimate",
+        "MoE",
+        "batch",
+        "MTP"
+      ],
+      "runtimes": [
+        "lm-studio"
+      ],
+      "evidence": "mixed",
+      "index": true
+    },
+    {
+      "id": "llama-cpp",
+      "path": "docs/workflows/llama-cpp-Server.md",
+      "tags": [
+        "flags",
+        "server",
+        "GGUF",
+        "CPU",
+        "GPU"
+      ],
+      "runtimes": [
+        "llama.cpp"
+      ],
+      "evidence": "mixed",
+      "index": true
+    },
+    {
+      "id": "other-runtimes",
+      "path": "docs/workflows/Other-Runtimes.md",
+      "tags": [
+        "Ollama",
+        "Unsloth",
+        "Strata",
+        "Basalt",
+        "doctor",
+        "pack"
+      ],
+      "runtimes": [
+        "ollama",
+        "unsloth",
+        "strata",
+        "basalt"
+      ],
+      "evidence": "mixed",
+      "index": true
+    },
+    {
+      "id": "upstream",
+      "path": "docs/reference/Upstream-Sources.md",
+      "tags": [
+        "official",
+        "settings",
+        "debug",
+        "logs",
+        "version",
+        "source"
+      ],
+      "runtimes": [
+        "all"
+      ],
+      "evidence": "reference",
+      "index": true
+    },
+    {
+      "id": "debug",
+      "path": "docs/troubleshooting/Troubleshooting.md",
+      "tags": [
+        "error",
+        "OOM",
+        "crash",
+        "slow",
+        "TTFT",
+        "logs"
+      ],
+      "runtimes": [
+        "all"
+      ],
+      "evidence": "reference",
+      "index": true
+    },
+    {
+      "id": "method",
+      "path": "docs/reference/Benchmark-Methodology.md",
+      "tags": [
+        "benchmark",
+        "protocol",
+        "latency",
+        "quality"
+      ],
+      "runtimes": [
+        "all"
+      ],
+      "evidence": "mixed",
+      "index": true
+    },
+    {
+      "id": "results",
+      "path": "docs/reference/Benchmark-Results.md",
+      "tags": [
+        "historical",
+        "RTX 5070",
+        "tokens/s"
+      ],
+      "runtimes": [
+        "all"
+      ],
+      "evidence": "historical",
+      "index": true
+    },
+    {
+      "id": "eval",
+      "path": "docs/reference/Evaluation-Suite.md",
+      "tags": [
+        "correctness",
+        "tool calls",
+        "tests"
+      ],
+      "runtimes": [
+        "all"
+      ],
+      "evidence": "mixed",
+      "index": true
+    },
+    {
+      "id": "evidence",
+      "path": "docs/reference/Source-Assessment.md",
+      "tags": [
+        "provenance",
+        "uncertainty",
+        "conflict"
+      ],
+      "runtimes": [
+        "all"
+      ],
+      "evidence": "reference",
+      "index": true
+    },
+    {
+      "id": "integration",
+      "path": "docs/workflows/Agent-Integrations.md",
+      "tags": [
+        "MCP",
+        "plugin",
+        "API",
+        "skills",
+        "tool schema"
+      ],
+      "runtimes": [
+        "all"
+      ],
+      "evidence": "reference",
+      "index": true
+    },
+    {
+      "id": "security",
+      "path": "docs/workflows/Security-and-Privacy.md",
+      "tags": [
+        "privacy",
+        "permissions",
+        "injection",
+        "network"
+      ],
+      "runtimes": [
+        "all"
+      ],
+      "evidence": "reference",
+      "index": true
+    }
+  ],
+  "excluded_by_default": [
+    "docs/reference/Original-Research-Article.md",
+    "WORK-REPORT.md"
+  ],
+  "routing": {
+    "hardware": [
+      "backends",
+      "capacity",
+      "selection"
+    ],
+    "debug": [
+      "debug",
+      "upstream",
+      "tuning"
+    ],
+    "benchmark": [
+      "method",
+      "results",
+      "eval"
+    ],
+    "integration": [
+      "integration",
+      "security"
+    ],
+    "version": [
+      "upstream",
+      "evidence"
+    ]
+  }
+}

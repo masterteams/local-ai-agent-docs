@@ -1,26 +1,14 @@
----
-title: "Work Report"
-tags: [local-ai, agent-documentation]
----
-# Work Report
+# Work report — December 30, 2026
 
-## Status
-COMPLETE for documentation transformation of the supplied article; independent technical verification NOT RUN.
+## Scope and decisions
+Audited the existing 15-file repository at initial commit b07bcacec80856a144a64f65b693f8d33b749713. Fourteen authored pages contained Persian; the article archive was English. Replaced all authored pages with English, preserved the archive unchanged, added hardware-neutral equations/backends, current upstream routes, debugging, integrations, security, skills, RAG manifest and offline estimator. Chose relative Markdown links for portability, compact route-first retrieval rather than duplicating the archive, and a standard-library calculator rather than installing dependencies. Historical settings remain distinct from general procedures.
 
-## Inputs
-مقاله 597 خطی و 10 مرجع راهنمای پروژه خوانده شدند. نسخه کامل مقاله در [[Original-Research-Article]] بدون حذف بخش‌ها نگهداری شده است.
+## Validation and evidence limits
+- Repository inventory and inspection: PASS for authored pages; archive content previously supplied in full and remote archive metadata inspected.
+- Upstream research: performed for named primary sources in Source-Assessment; not every linked candidate resource was individually verified or pinned.
+- English and relative-link static checks: see publication validation; archive intentionally unchanged (contains historical Obsidian author link and original external assets).
+- Runtime/GPU tests, actual benchmark replication, RAG embedding/retrieval, Obsidian rendering, live skill/MCP integration: NOT RUN.
+- Calculator self-test included; actual Python execution status must be reported separately, not assumed.
+- Source limitations: no full second-test script/raw dataset, missing two exact evaluation fixtures, no independent hardware replication. Historical archive is the source for details not needed in normal agent retrieval.
 
-## Deliverables
-README، AGENTS، INDEX، مفاهیم، روش‌شناسی، نتایج و داده خام، چهار مسیر اجرا، عیب‌یابی، ارزیابی، سنجش شواهد و آرشیو مقاله.
-
-## Validation status
-- Inventory / full read: PASS (files read locally).
-- Original source preservation: PASS (copy exact source).
-- Coverage: PASS for original text archive; agent-oriented synthesis plus direct pointers for detailed prompts/images/links.
-- Technical external validation: NOT RUN.
-- Real runtime execution: NOT RUN.
-- Obsidian visual rendering: NOT RUN.
-- Security: PASS (no commands executed or external changes).
-
-## Follow-up
-در صورت درخواست اعتبارسنجی عملی، نسخه‌های نرم‌افزار و GPU سیستم مقصد را بررسی و benchmark را با اجازه کاربر اجرا کنید.
+No local runtime installation, security change or model download was performed. Repository remains a documentation and planning tool, not a validated universal configuration. Review compatibility at actual installed versions before any operational use. [Index](docs/INDEX.md).

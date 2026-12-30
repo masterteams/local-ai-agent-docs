@@ -1,32 +1,17 @@
----
-title: "Benchmark Methodology"
-tags: [local-ai, agent-documentation]
----
-# Benchmark Methodology
+# Benchmark methodology
 
-## محیط آزمایش (گزارش نویسنده)
-Windows 11؛ Intel Core i7-14700F؛ RTX 5070 12GB؛ RAM 64GB؛ Qwen 4 35B؛ تاریخ 26 December 2026.
+## Historical experiment (source-reported, December 26 2026)
 
-| Runtime | Version |
-|---|---|
-| LM Studio | 0.4.32 |
-| llama.cpp | b13723 (آزمایش اول)؛ b13584 در بخشی از آزمایش دوم |
-| Unsloth | 0.1.942 beta |
-| Strata | 0.2.44 |
-| Basalt | 0.11.0 |
-| Ollama | 0.40.21 |
+Windows 11, Intel Core i7-14700F, RTX 5070 12 GB, 64 GB RAM, Qwen 4 35B. Versions: LM Studio 0.4.32; llama.cpp b13723 (b13584 in second test); Unsloth 0.1.942 beta; Strata 0.2.44; Basalt 0.11.0; Ollama 0.40.21. Four apps shared UD-IQ4_XS (~32 GB); Ollama used 35b-a3b-q4_K_M (~36 GB), Basalt own pack (~34 GB).
 
-## آزمایش اول
-پرسش ثابت برنامه غذایی هفتگی با thinking خاموش؛ پنج برنامه؛ چت تازه؛ حداقل سه اجرا در هر پیکربندی؛ سرعت اعلامی خود برنامه. Context برابر 64K به‌جز Unsloth که خودکار 32K یا 129K انتخاب کرده است. Ollama در این آزمایش حضور ندارد.
+Test A: five apps (not Ollama), same dinner prompt, new chat, thinking off, app-reported generation rate, usually >=3 runs; 64K context except Unsloth auto 32K vs MTP 129K. Test B: eight scripted jobs (code, story, table, long document twice each), mostly thinking, 64K context, one chat, most capped 800 tokens; long-document TTFT (~20k tokens). Ollama completed story while others often still thought; Basalt early thinking cutoff disabled for 298; Unsloth CLI MTP on and not tuned in B. Do not rank Unsloth vs Strata as controlled comparison. Different model files and reporting semantics confound cross-engine comparisons. Never combine A and B rates.
 
-## آزمایش دوم
-اسکریپت با ۸ وظیفه (code/story/table/long document، هرکدام دو بار)؛ 64K context، یک چت هم‌زمان؛ بیشتر وظایف در 800 توکن متوقف شدند؛ عمدتاً thinking فعال. فایل‌های مدل یکسان نبودند: Ollama ~36GB، Basalt ~34GB، چهار برنامه دیگر ~32GB. TTFT سند حدود 20,000 توکن نیز ثبت شده است.
+## Reproducible protocol for any hardware
 
-## قواعد استنتاج
-- اعداد فقط درون هر جدول آزمایش مقایسه شوند.
-- رتبه‌بندی مستقیم Unsloth و Strata در آزمایش اول مجاز نیست (context متفاوت).
-- تفاوت فایل مدل و رفتار thinking در آزمایش دوم مانع نتیجه‌گیری قطعی درباره موتور اجراست.
-- سرعت تولید، زمان کامل وظیفه و کیفیت خروجی سه معیار جداگانه‌اند.
-- تمام آزمایش‌ها تنها روی یک PC ویندوزی انجام شده‌اند؛ Mac، Linux، AMD و GPU با VRAM متفاوت آزمایش نشده‌اند.
+1. Specify task, correctness rubric and acceptance thresholds before tests. Record model hash/quant/template/tokenizer, runtime/backend/driver, devices, memory, context, concurrency, seed when supported, sampling/thinking/output budget, OS/power/thermal state.
+2. Match model/config and prompts where feasible; label unavoidable differences. Compare equal cache state (cold load separately from warm generation), same measurement boundary, no background contention where possible.
+3. Record raw per-run input/output/reasoning tokens, load/prefill/decode timings, client TTFT, end-to-end time, peak per-pool memory, errors and quality. Separate warm prefix-cache hits. Use monotonic elapsed time and actual tokenizer/server counters; report metric definitions.
+4. Repeat a declared number of runs, ideally interleave configurations to reduce drift. Report median, range, mean/dispersion, failure count; p95 only with meaningful sample size (state estimator and n). Keep outliers and explain exclusions. Compare per-request and aggregate throughput separately.
+5. Run evaluation suite and realistic workload. No speed improvement accepted solely on a shorter/truncated answer. Restore baseline on failure.
 
-جزئیات دقیق و promptها: [[Original-Research-Article]]؛ نتایج: [[Benchmark-Results]].
+Historical gaps: full B raw data/script unavailable, inputs incomplete, individual LM Studio parameter contributions unmeasured; no independent Mac/Linux/AMD/other capacity tests. [Results](Benchmark-Results.md) · [Evaluation](Evaluation-Suite.md).
