@@ -1,0 +1,14 @@
+# Replace model ID and address. Set upstream key privately.
+# For intentionally unauthenticated local upstream, a nonsecret
+# placeholder may suffice; never use a real external key.
+model_list:
+  - model_name: local-chat
+    litellm_params:
+      model: openai/REPLACE_MODEL_ID
+      api_base: http://127.0.0.1:1234/v1
+      api_key: os.environ/LOCAL_UPSTREAM_KEY
+router_settings:
+  num_retries: 0
+  timeout: 180
+general_settings:
+  master_key: os.environ/LITELLM_MASTER_KEY

@@ -262,6 +262,91 @@
       ],
       "evidence": "reference",
       "index": true
+    },
+    {
+      "id": "scheduling",
+      "path": "docs/workflows/Multi-Client-Scheduling.md",
+      "tags": [
+        "queue",
+        "concurrency",
+        "VRAM",
+        "backpressure",
+        "scheduler",
+        "streaming",
+        "OOM"
+      ],
+      "runtimes": [
+        "all"
+      ],
+      "evidence": "reference",
+      "index": true
+    },
+    {
+      "id": "litellm",
+      "path": "docs/workflows/LiteLLM-Gateway.md",
+      "tags": [
+        "LiteLLM",
+        "proxy",
+        "YAML",
+        "installation",
+        "Redis",
+        "429",
+        "dynamic_queue"
+      ],
+      "runtimes": [
+        "litellm"
+      ],
+      "evidence": "reference",
+      "index": true
+    },
+    {
+      "id": "9router",
+      "path": "docs/workflows/9Router-Gateway.md",
+      "tags": [
+        "9Router",
+        "custom provider",
+        "dashboard",
+        "installation",
+        "Docker",
+        "API key"
+      ],
+      "runtimes": [
+        "9router"
+      ],
+      "evidence": "reference",
+      "index": true
+    },
+    {
+      "id": "gateway-validation",
+      "path": "docs/reference/Gateway-Validation.md",
+      "tags": [
+        "acceptance",
+        "overload",
+        "cancellation",
+        "streaming",
+        "auth"
+      ],
+      "runtimes": [
+        "all"
+      ],
+      "evidence": "reference",
+      "index": true
+    },
+    {
+      "id": "gateway-config",
+      "path": "configs/gateways/README.md",
+      "tags": [
+        "templates",
+        "config",
+        "environment",
+        "YAML",
+        "local endpoint"
+      ],
+      "runtimes": [
+        "all"
+      ],
+      "evidence": "reference",
+      "index": true
     }
   ],
   "excluded_by_default": [
@@ -277,7 +362,9 @@
     "debug": [
       "debug",
       "upstream",
-      "tuning"
+      "tuning",
+      "gateway-validation",
+      "scheduling"
     ],
     "benchmark": [
       "method",
@@ -286,11 +373,20 @@
     ],
     "integration": [
       "integration",
-      "security"
+      "security",
+      "scheduling"
     ],
     "version": [
       "upstream",
       "evidence"
+    ],
+    "gateway": [
+      "scheduling",
+      "litellm",
+      "9router",
+      "gateway-config",
+      "gateway-validation",
+      "security"
     ]
   }
 }

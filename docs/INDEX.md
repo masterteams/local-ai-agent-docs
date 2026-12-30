@@ -15,6 +15,11 @@
 - [Troubleshooting](troubleshooting/Troubleshooting.md)
 
 ## Integration
+- [Multi-client scheduling](workflows/Multi-Client-Scheduling.md)
+- [LiteLLM gateway](workflows/LiteLLM-Gateway.md)
+- [9Router gateway](workflows/9Router-Gateway.md)
+- [Gateway configuration templates](../configs/gateways/README.md)
+- [Gateway acceptance and overload tests](reference/Gateway-Validation.md)
 - [Agent integrations](workflows/Agent-Integrations.md)
 - [Security and privacy](workflows/Security-and-Privacy.md)
 - [Skills](../skills/README.md)

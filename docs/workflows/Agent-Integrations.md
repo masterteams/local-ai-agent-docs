@@ -20,3 +20,6 @@ Verify the runtime's actual documented local endpoint, model identifier, authent
 
 ## Context and tool token efficiency
 Only expose required tools; large JSON schemas and tool results consume context. Retrieve short relevant sections; maintain source/path metadata, compact logs, and bounded output. Do not summarize away exact error codes, model versions or critical constraints. Measure actual tokenizer tokens, TTFT, retrieval recall and answer quality; do not claim fixed token savings. Use [RAG guide](../../rag/README.md) and [security](Security-and-Privacy.md).
+
+## Shared inference gateways
+For multiple clients with limited memory, read [multi-client scheduling](Multi-Client-Scheduling.md) before installing a gateway. [LiteLLM](LiteLLM-Gateway.md) supports configuration-driven provider/API routing; [9Router](9Router-Gateway.md) offers dashboard-oriented local/custom provider routing. Prefer one gateway and a single backend queue. Use [configuration examples](../../configs/gateways/README.md) and [acceptance plan](../reference/Gateway-Validation.md). A gateway, MCP server, or rate limiter is not a global device scheduler. Verify streaming, local-only routing and memory.

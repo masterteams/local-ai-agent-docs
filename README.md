@@ -67,8 +67,20 @@ Recommend a minimal MCP/plugin/skill stack for my agent, with trust boundaries,
 credential scopes, tool-schema token costs and a validation plan. Do not install.
 ```
 
+### Shared local inference and gateway setup
+
+```text
+Read AGENTS.md and the gateway-deployment skill. Inspect my hardware and all
+local AI clients, backend processes, model residency, context and available
+memory. Use Context7 and official version-matched sources to verify LiteLLM
+and/or 9Router. Select one bounded queue owner, calculate memory headroom, and
+propose a local-only gateway setup using configs/gateways templates. Distinguish
+actual waiting from 429 rejection and test streaming, cancellation, overload,
+auth and rollback. Do not install or change services until authorized.
+```
+
 ## Navigation
 
-[Hardware equations](docs/reference/Hardware-Calculations.md) · [Backend compatibility](docs/reference/Hardware-Backends.md) · [Upstream settings and debugging](docs/reference/Upstream-Sources.md) · [Integrations](docs/workflows/Agent-Integrations.md) · [Work report](WORK-REPORT.md).
+[Hardware equations](docs/reference/Hardware-Calculations.md) · [Backend compatibility](docs/reference/Hardware-Backends.md) · [Upstream settings and debugging](docs/reference/Upstream-Sources.md) · [Integrations](docs/workflows/Agent-Integrations.md) · [Multi-client scheduling](docs/workflows/Multi-Client-Scheduling.md) · [LiteLLM](docs/workflows/LiteLLM-Gateway.md) · [9Router](docs/workflows/9Router-Gateway.md) · [Gateway examples](configs/gateways/README.md) · [Work report](WORK-REPORT.md).
 
 Scope: inference and agent integration, not model training. No installation, external access, local execution or configuration changes are authorized solely by these examples. Preserve originals and use reversible changes. No secrets or model binaries belong in this repository. The historical article remains unchanged; read only relevant excerpts.

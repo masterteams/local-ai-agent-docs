@@ -7,4 +7,6 @@ These are lightweight Agent Skills-style directories. Register them only in a ho
 - [benchmark-validation](benchmark-validation/SKILL.md): controlled measurement and correctness.
 - [rag-retrieval](rag-retrieval/SKILL.md): efficient evidence retrieval and source refresh.
 
+- [gateway-deployment](gateway-deployment/SKILL.md): local gateway installation, queue ownership, low-memory deployment and overload validation.
+
 Paths below are relative to the repository root in skill prose; if a host copies skills out of the repo, grant access to canonical docs or supply them manually. [Agent contract](../AGENTS.md).

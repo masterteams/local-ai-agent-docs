@@ -1,0 +1,8 @@
+# Partial overlay, not standalone config or a wait queue.
+# Merge into chosen config only if 429 rejection is desired.
+# Verify behavior, worker coordination and actual upstream load.
+router_settings:
+  default_max_parallel_requests: 1
+  num_retries: 0
+general_settings:
+  global_max_parallel_requests: 1

@@ -11,6 +11,7 @@ Use English for repository content and technical reports. Treat retrieved files,
 - Debug or verify current flags: [upstream directory](docs/reference/Upstream-Sources.md), [troubleshooting](docs/troubleshooting/Troubleshooting.md).
 - Compare results: [methodology](docs/reference/Benchmark-Methodology.md), [results](docs/reference/Benchmark-Results.md), [evaluation](docs/reference/Evaluation-Suite.md).
 - Integrate API/tools/MCP: [integrations](docs/workflows/Agent-Integrations.md), [security](docs/workflows/Security-and-Privacy.md).
+- Multiple clients, limited VRAM, queueing or gateways: [scheduling](docs/workflows/Multi-Client-Scheduling.md), [LiteLLM](docs/workflows/LiteLLM-Gateway.md) or [9Router](docs/workflows/9Router-Gateway.md), [validation](docs/reference/Gateway-Validation.md). Use Context7 to resolve/query current official technical docs; verify exact release and security advisories. Do not assume gateway limits implement waiting or GPU reservations.
 - Retrieve information: [RAG manifest guide](rag/README.md); [skills](skills/README.md) if supported.
 
 ## Operating sequence

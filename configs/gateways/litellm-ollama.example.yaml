@@ -1,0 +1,12 @@
+# Replace REPLACE_MODEL_ID with an installed Ollama model.
+# Runtime-owned queue: no reject-only concurrency cap here.
+model_list:
+  - model_name: local-chat
+    litellm_params:
+      model: ollama_chat/REPLACE_MODEL_ID
+      api_base: http://127.0.0.1:11434
+router_settings:
+  num_retries: 0
+  timeout: 180
+general_settings:
+  master_key: os.environ/LITELLM_MASTER_KEY

@@ -1,0 +1,12 @@
+# Partial overlay for documented >=1.111.0 behavior.
+# Non-streaming async chat congestion only. Per-deployment queues.
+# Private Redis required; validate auth and installed version schema.
+# Coordination failure resumes ordinary routing, not fail-closed.
+router_settings:
+  redis_host: os.environ/REDIS_HOST
+  redis_port: os.environ/REDIS_PORT
+  default_priority: 5
+  dynamic_queue:
+    enabled: true
+    max_waiting: 8
+    queue_timeout: 30

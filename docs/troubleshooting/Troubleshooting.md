@@ -21,3 +21,6 @@ Start read-only: [inventory](../workflows/Environment-and-Tuning.md), [upstream 
 | Remote API timeout/503 | listener/auth, queue, concurrency, memory, client timeout | controlled requests and logs |
 
 Stop on unsupported device, untrusted artifact, unexplained repeated crashes, insufficient memory or missing authorization. Report unresolved causes with evidence; roll back authorized changes if gates fail. [Evaluation](../reference/Evaluation-Suite.md).
+
+## Shared inference and gateways
+Read [multi-client scheduling](../workflows/Multi-Client-Scheduling.md) and [gateway validation](../reference/Gateway-Validation.md) for simultaneous clients, unexpected 429/503/408, stalled streams, duplicate generation, or gateway routing errors. Distinguish rejected requests from queued requests; verify actual backend active count and model residency. Avoid retry amplification, direct-client bypass and automatic external fallback. Inspect gateway-specific diagnostics in [LiteLLM](../workflows/LiteLLM-Gateway.md) or [9Router](../workflows/9Router-Gateway.md).
